@@ -25,12 +25,12 @@ jobs:
       with:
         python-version: '3.x'
 
-    - name: 1. Build and Test F# Main Sets
+    - name: 1. Restore, Build and Test F# Main Sets
       shell: pwsh
       run: |
         cd FSharpMainSets
         dotnet restore
-        dotnet build --configuration Release --no-restore
+        dotnet build FSharpMainSets.Tests/FSharpMainSets.Tests.fsproj --configuration Release
         dotnet test FSharpMainSets.Tests/FSharpMainSets.Tests.fsproj --configuration Release --no-build --verbosity normal
         cd ..
 
