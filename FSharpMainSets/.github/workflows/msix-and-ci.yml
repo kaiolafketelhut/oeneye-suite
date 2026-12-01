@@ -1,0 +1,54 @@
+name: F# Main Sets CI & MSIX Build
+
+on:
+  push:
+    branches: [ "master", "main" ]
+  pull_request:
+    branches: [ "master", "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-test-and-package:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Setup .NET SDK
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
+
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.x'
+
+    - name: Restore dependencies
+      run: dotnet restore
+
+    - name: Build project
+      run: dotnet build --configuration Release --no-restore
+
+    - name: Run unit tests
+      run: dotnet test --configuration Release --no-build --verbosity normal
+
+    - name: Build MSIX packages via python script
+      run: python make_fsharp_msix.py
+
+    - name: Pack x64 MSIX using makeappx.exe
+      shell: pwsh
+      run: |
+        $mk = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\makeappx.exe" | Sort-Object FullName | Select-Object -Last 1
+        if (-not $mk) { throw "makeappx.exe not found" }
+        & $mk.FullName pack /v /h SHA256 /d "layout_x64" /p "fsharp_main_sets_x64.msix"
+        & $mk.FullName pack /v /h SHA256 /d "layout_x86" /p "fsharp_main_sets_x86.msix"
+
+    - name: Upload MSIX Artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: fsharp-main-sets-msix
+        path: |
+          fsharp_main_sets_x64.msix
+          fsharp_main_sets_x86.msix

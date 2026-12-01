@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "rDlmhucD/nOir8k3PLkIOES96qEHWQMpLCtEJvflOLCmyAX3xhpen6qG0ZcHZHa6KokkqsSJwitX1Sdb1FvUxg==",
+  "success": true,
+  "projectFilePath": "/root/FSharpMainSets/FSharpMainSets.fsproj",
+  "expectedPackageFiles": [
+    "/root/.nuget/packages/fsharp.core/8.0.102/fsharp.core.8.0.102.nupkg.sha512"
+  ],
+  "logs": []
+}
