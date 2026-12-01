@@ -1,11 +1,12 @@
 # Oeneye Suite
 
-Unified workspace and release suite for **F# Main Sets** and **oeneye QxD NASTRAN**.
+Unified workspace and release suite for **F# Main Sets**, **oeneye QxD NASTRAN**, and **oeneyeDongle**.
 
 ## Repositories & Modules
 
 - **`FSharpMainSets/`** — .NET 8.0 F# library and console application implementing core set operations (Union, Intersection, Difference) with xUnit unit tests, x64/x86 MSIX packaging, and Partner Center validation compliance via `makeappx.exe`.
 - **`OeneyeQxDNASTRAN/`** — MSIX package suite for oeneye QxD NASTRAN Finite Element Analysis and Trit-State Solver (`KaiOlafKetelhut.oeneyeQxDNASTRAN`, Store ID: `9N59VK7P9XS5`).
+- **`oeneyeDongle/`** — Alpine Linux live USB image builder scripts and hardware/diagnostic bridge (including GCT USB4105-GF-A / Unix dongle support) for portable `oeneyeOS` and `MOSFETQ DOS` workflows, interacting with user-connected USB/diagnostic hardware devices on local host paths when explicitly invoked.
 
 ## CI/CD Workflow
 
