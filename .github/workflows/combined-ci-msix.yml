@@ -43,7 +43,7 @@ jobs:
         Remove-Item -Force -ErrorAction SilentlyContinue oeneye_qxdu_nastran.msix
         $mk = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\makeappx.exe" | Sort-Object FullName | Select-Object -Last 1
         if (-not $mk) { throw "makeappx.exe not found" }
-        & $mk.FullName pack /v /ow /h SHA256 /d "oeneye_qxdu_layout" /p "oeneye_qxdu_nastran.msix"
+        & $mk.FullName pack /v /o /h SHA256 /d "oeneye_qxdu_layout" /p "oeneye_qxdu_nastran.msix"
         cd ..
 
     - name: 3. Build F# MSIX Packages (x64 & x86)
@@ -55,8 +55,8 @@ jobs:
         Remove-Item -Force -ErrorAction SilentlyContinue fsharp_main_sets_x64.msix, fsharp_main_sets_x86.msix
         $mk = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\makeappx.exe" | Sort-Object FullName | Select-Object -Last 1
         if (-not $mk) { throw "makeappx.exe not found" }
-        & $mk.FullName pack /v /ow /h SHA256 /d "layout_x64" /p "fsharp_main_sets_x64.msix"
-        & $mk.FullName pack /v /ow /h SHA256 /d "layout_x86" /p "fsharp_main_sets_x86.msix"
+        & $mk.FullName pack /v /o /h SHA256 /d "layout_x64" /p "fsharp_main_sets_x64.msix"
+        & $mk.FullName pack /v /o /h SHA256 /d "layout_x86" /p "fsharp_main_sets_x86.msix"
         cd ..
 
     - name: Upload All MSIX Artifacts
