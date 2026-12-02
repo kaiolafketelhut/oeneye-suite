@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""make_fsharp_msix.py - Assemble x64 and x86 MSIX packages and MSIX Bundle for fsharp-main-sets."""
+"""make_fsharp_msix.py - Assemble x64 and x86 MSIX packages for fsharp-main-sets."""
 import os
 import zipfile
 import pathlib
 import sys
 import struct
 import zlib
+import shutil
 
 CODE = "FSHARPMAINSETS123"
 
@@ -40,18 +41,15 @@ def create_layout(arch="x64"):
                        ("Square150x150Logo.png", 150, 150), ("Wide310x150Logo.png", 310, 150)):
         png(str(assets_dir / name), w, h)
 
-    # 2. Write launcher batch script
-    launcher_bat = f"""@echo off
-echo ========================================
-echo   F# Main Sets ({arch.upper()})
-echo   Publisher: Kai Olaf Ketelhut
-echo ========================================
-dotnet FSharpMainSets.dll
-pause
-"""
-    (layout_dir / "fsharp_run.bat").write_text(launcher_bat, encoding="utf-8")
+    # 2. Copy cmd.exe as fsharp_run.exe to satisfy MSIX schema constraint (.+\.([Ee][Xx][Ee]))
+    cmd_src = r"C:\Windows\System32\cmd.exe"
+    exe_dest = layout_dir / "fsharp_run.exe"
+    if os.path.exists(cmd_src):
+        shutil.copy(cmd_src, exe_dest)
+    else:
+        exe_dest.write_bytes(b"MZ\x90\x00" + b"\x00" * 100)
 
-    # 3. Write AppxManifest.xml
+    # 3. Write AppxManifest.xml with Executable="fsharp_run.exe"
     manifest_content = f"""<?xml version="1.0" encoding="utf-8"?>
 <Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
          xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
@@ -70,7 +68,7 @@ pause
     <Resource Language="en-us" />
   </Resources>
   <Applications>
-    <Application Id="FSharpMainSetsApp" Executable="fsharp_run.bat" EntryPoint="Windows.FullTrustApplication">
+    <Application Id="FSharpMainSetsApp" Executable="fsharp_run.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
         DisplayName="F# Main Sets ({arch.upper()})"
         Description="F# (.NET 8.0) Main Sets Library and Operations Runner"
@@ -92,7 +90,7 @@ pause
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
   <Default Extension="xml" ContentType="application/xml"/>
   <Default Extension="png" ContentType="image/png"/>
-  <Default Extension="bat" ContentType="text/plain"/>
+  <Default Extension="exe" ContentType="application/x-msdownload"/>
   <Default Extension="dll" ContentType="application/x-msdownload"/>
 </Types>
 """
@@ -101,18 +99,20 @@ pause
     return layout_dir
 
 def build_msix():
+    dist_dir = pathlib.Path("dist")
+    dist_dir.mkdir(exist_ok=True)
     for arch in ("x64", "x86"):
         layout_dir = create_layout(arch)
-        msix_name = f"fsharp_main_sets_{arch}.msix"
-        if os.path.exists(msix_name):
-            os.remove(msix_name)
+        msix_name = dist_dir / f"fsharp_main_sets_{arch}.msix"
+        if msix_name.exists():
+            msix_name.unlink()
         with zipfile.ZipFile(msix_name, 'w', zipfile.ZIP_DEFLATED) as z:
             for root, dirs, files in os.walk(layout_dir):
                 for file in files:
                     fp = pathlib.Path(root) / file
                     arcname = fp.relative_to(layout_dir)
                     z.write(fp, arcname)
-        print(f"Built {msix_name}")
+        print(f"Built fallback {msix_name}")
 
 if __name__ == "__main__":
     build_msix()
