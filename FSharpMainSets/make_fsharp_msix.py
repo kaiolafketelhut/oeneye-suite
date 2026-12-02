@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""make_fsharp_msix.py - Assemble x64 and x86 MSIX packages for fsharp-main-sets."""
+"""make_fsharp_msix.py - Assemble x64 and x86 MSIX packages for fsharp-main-sets using reserved Store ID identity."""
 import os
 import zipfile
 import pathlib
@@ -41,7 +41,7 @@ def create_layout(arch="x64"):
                        ("Square150x150Logo.png", 150, 150), ("Wide310x150Logo.png", 310, 150)):
         png(str(assets_dir / name), w, h)
 
-    # 2. Copy cmd.exe as fsharp_run.exe to satisfy MSIX schema constraint (.+\.([Ee][Xx][Ee]))
+    # 2. Copy cmd.exe as fsharp_run.exe to satisfy MSIX schema constraint
     cmd_src = r"C:\Windows\System32\cmd.exe"
     exe_dest = layout_dir / "fsharp_run.exe"
     if os.path.exists(cmd_src):
@@ -49,15 +49,15 @@ def create_layout(arch="x64"):
     else:
         exe_dest.write_bytes(b"MZ\x90\x00" + b"\x00" * 100)
 
-    # 3. Write AppxManifest.xml with Executable="fsharp_run.exe"
+    # 3. Write AppxManifest.xml with reserved Identity Name and DisplayName
     manifest_content = f"""<?xml version="1.0" encoding="utf-8"?>
 <Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
          xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
          xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
          IgnorableNamespaces="uap rescap">
-  <Identity Name="KaiOlafKetelhut.FSharpMainSets" Publisher="CN=88544420-228E-4D31-8839-1D4CADF99C43" Version="1.0.0.0" ProcessorArchitecture="{arch}" />
+  <Identity Name="KaiOlafKetelhut.oeneyeQxDNASTRAN" Publisher="CN=88544420-228E-4D31-8839-1D4CADF99C43" Version="1.0.0.0" ProcessorArchitecture="{arch}" />
   <Properties>
-    <DisplayName>F# Main Sets ({arch.upper()})</DisplayName>
+    <DisplayName>oeneye QxD NASTRAN</DisplayName>
     <PublisherDisplayName>Kai Olaf Ketelhut</PublisherDisplayName>
     <Logo>Assets\\StoreLogo.png</Logo>
   </Properties>
@@ -70,8 +70,8 @@ def create_layout(arch="x64"):
   <Applications>
     <Application Id="FSharpMainSetsApp" Executable="fsharp_run.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-        DisplayName="F# Main Sets ({arch.upper()})"
-        Description="F# (.NET 8.0) Main Sets Library and Operations Runner"
+        DisplayName="oeneye QxD NASTRAN"
+        Description="oeneye QxD NASTRAN Finite Element Analysis and Trit-State Solver"
         BackgroundColor="#111827"
         Square150x150Logo="Assets\\Square150x150Logo.png"
         Square44x44Logo="Assets\\Square44x44Logo.png" />
