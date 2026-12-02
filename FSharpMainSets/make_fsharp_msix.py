@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""make_fsharp_msix.py - Assemble x64 and x86 MSIX packages for fsharp-main-sets using reserved Store ID identity."""
+"""make_fsharp_msix.py - Assemble x64 and x86 MSIX packages for fsharp-main-sets with version 1.0.1.0 to avoid identity collision."""
 import os
 import zipfile
 import pathlib
@@ -49,13 +49,13 @@ def create_layout(arch="x64"):
     else:
         exe_dest.write_bytes(b"MZ\x90\x00" + b"\x00" * 100)
 
-    # 3. Write AppxManifest.xml with reserved Identity Name and DisplayName
+    # 3. Write AppxManifest.xml with Version 1.0.1.0 to differentiate from 1.0.0.0 NASTRAN package
     manifest_content = f"""<?xml version="1.0" encoding="utf-8"?>
 <Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
          xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
          xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
          IgnorableNamespaces="uap rescap">
-  <Identity Name="KaiOlafKetelhut.oeneyeQxDNASTRAN" Publisher="CN=88544420-228E-4D31-8839-1D4CADF99C43" Version="1.0.0.0" ProcessorArchitecture="{arch}" />
+  <Identity Name="KaiOlafKetelhut.oeneyeQxDNASTRAN" Publisher="CN=88544420-228E-4D31-8839-1D4CADF99C43" Version="1.0.1.0" ProcessorArchitecture="{arch}" />
   <Properties>
     <DisplayName>oeneye QxD NASTRAN</DisplayName>
     <PublisherDisplayName>Kai Olaf Ketelhut</PublisherDisplayName>
@@ -71,7 +71,7 @@ def create_layout(arch="x64"):
     <Application Id="FSharpMainSetsApp" Executable="fsharp_run.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
         DisplayName="oeneye QxD NASTRAN"
-        Description="oeneye QxD NASTRAN Finite Element Analysis and Trit-State Solver"
+        Description="F# Main Sets Execution Runner for oeneye QxD NASTRAN"
         BackgroundColor="#111827"
         Square150x150Logo="Assets\\Square150x150Logo.png"
         Square44x44Logo="Assets\\Square44x44Logo.png" />
