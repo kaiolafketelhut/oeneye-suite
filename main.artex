@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MIME: application/x-elster+xml (custom, not registered; based on application/xml) -->
+<!-- Artex main -->
+<artex-main mime="application/x-elster+xml" base-mime="application/xml">
+  <owner>
+    <name>Kai Ketelhut</name>
+    <kdp-id>DEINE-KDP-ID</kdp-id>
+  </owner>
+  <entry>
+    <type>main</type>
+    <format>ELSTER-XML</format>
+    <interface>ERiC</interface>
+  </entry>
+</artex-main>
